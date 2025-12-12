@@ -14,7 +14,7 @@ from torch.hub import load_state_dict_from_url
 import numpy as np
 
 from ..config.default import _C as config
-ALIGN_CORNERS = config.ALIGN_CORNERS
+ALIGN_CORNERS = getattr(config, 'ALIGN_CORNERS', False)
 
 logger = logging.getLogger('hrnet_backbone')
 
