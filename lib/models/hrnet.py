@@ -10,6 +10,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 # from torchvision.models.utils import load_state_dict_from_url
 from torch.hub import load_state_dict_from_url
+import numpy as np
 
 logger = logging.getLogger('hrnet_backbone')
 
@@ -349,7 +350,7 @@ class HighResolutionNet(nn.Module):
         self.stage4, pre_stage_channels = self._make_stage(
             self.stage4_cfg, num_channels, multi_scale_output=True)
         
-        last_inp_channels = np.int(np.sum(pre_stage_channels))
+        last_inp_channels = int(np.sum(pre_stage_channels))
 
         self.last_layer = nn.Sequential(
             nn.Conv2d(
