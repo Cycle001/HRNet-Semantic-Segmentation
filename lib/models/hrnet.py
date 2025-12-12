@@ -13,6 +13,9 @@ import torch.nn.functional as F
 from torch.hub import load_state_dict_from_url
 import numpy as np
 
+from ..config.default import _C as config
+ALIGN_CORNERS = config.ALIGN_CORNERS
+
 logger = logging.getLogger('hrnet_backbone')
 
 __all__ = ['hrnet18', 'hrnet32', 'hrnet48']
