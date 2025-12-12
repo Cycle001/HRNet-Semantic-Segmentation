@@ -6,6 +6,7 @@
 
 import os
 import logging
+import torch
 import torch.nn as nn
 import torch.nn.functional as F
 # from torchvision.models.utils import load_state_dict_from_url
@@ -518,7 +519,7 @@ def _hrnet(arch, pretrained, progress, **kwargs):
             state_dict = load_state_dict_from_url(model_url,
                                                 progress=progress)
         else:
-            state_dict = model_url
+            state_dict = torch.load(model_url)
         model.load_state_dict(state_dict, strict=False)
     return model
 
